@@ -1,0 +1,65 @@
+{
+  "schema_version": 4,
+  "vlm": {
+    "backend": "llama.cpp",
+    "device": "cuda:0",
+    "model_dir": "models",
+    "max_side": 1536,
+    "max_new_tokens": 192,
+    "do_sample": false,
+    "model": "Qwen3-VL-4B-Instruct-Q4_K_M.gguf",
+    "mmproj": "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+    "stage1": {
+      "prompt_id": "overall_v21",
+      "custom_prompt": null
+    },
+    "stage2": {
+      "prompt_id": "adjacent_v21",
+      "custom_prompt": null,
+      "enabled": true,
+      "padding_percent": 1
+    }
+  },
+  "ocr": {
+    "backend": "paddle",
+    "device": "cpu",
+    "det_model_dir": "models/PP-OCRv5_mobile_det",
+    "line_ori_model_dir": "models/PP-LCNet_x1_0_textline_ori",
+    "doc_ori_model_dir": null,
+    "rec_model_dir": null,
+    "direction_ratio": 0.6,
+    "min_valid_blocks": 3,
+    "min_detection_score": 0.5,
+    "min_orientation_score": 0.8,
+    "min_valid_fraction": 0.5,
+    "min_aspect_ratio": 1.5,
+    "max_axis_deviation_deg": 15.0
+  },
+  "geometry": {
+    "min_deskew_deg": 0.2,
+    "max_deskew_deg": 15.0,
+    "min_skew_inliers": 3,
+    "skew_tolerance_deg": 2.0,
+    "enable_deskew": true,
+    "enable_direction": true,
+    "jpeg_quality": 95,
+    "max_decoded_pixels": 100000000
+  },
+  "batch": {
+    "timeout_sec": 120,
+    "startup_timeout_sec": 180,
+    "cancel_grace_sec": 3,
+    "existing_output": "skip",
+    "log_view_limit": 2000
+  },
+  "history": {
+    "max_steps": 10
+  },
+  "render": {
+    "fill_rgb": [
+      255,
+      255,
+      255
+    ]
+  }
+}

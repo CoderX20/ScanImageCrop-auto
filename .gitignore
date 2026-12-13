@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+models/
+fixtures/
+runtime/
+data/
+logs/
+cache/
+experiments/
+config/settings.json
+
+dist/
+**/bin/
+**/obj/
+*.user
